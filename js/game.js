@@ -1650,7 +1650,7 @@
     rules.allowSpec = toggleIsOn(ruleAllowSpec);
     rules.noChat = toggleIsOn(ruleNoChat);
     rules.allowPrivateChat = toggleIsOn(rulePrivateChat);
-    rules.open = false;   /* 进入等待界面默认不开放，由等待界面“开放”按钮手动开启 */
+    rules.open = true;   /* 进入等待界面默认开放，可在等待界面手动关闭 */
     try { localStorage.setItem('chessRules', JSON.stringify(rules)); } catch (e) {}
     chess.setRules({ noCastling: rules.noCastling, noPromotion: rules.noPromotion });
     updateUndoBtn();
@@ -1964,7 +1964,15 @@
     onId: function (id) {
       myPeerId = id;
       if (Net.isHost() && !myProfileName) myProfileName = 'Player #1';
-      if (Net.isHost()) syncOpenRoom();   /* 开放房间登记（等待中标记为未开局） */
+      if (Net.isHost()) {
+        /* 初次开房和 WSS 重连都会触发 open：重连时清掉旧成员状态 */
+        oppConnected = false;
+        oppReady = false;
+        oppWaitSpec = false;
+        guestLobbyList = null;
+        waitSpecModes = {};
+        syncOpenRoom();   /* 开放房间登记（等待中标记为未开局） */
+      }
       showModal(waitModal);
       renderLobby();
     },

@@ -403,8 +403,7 @@
     { name: 'Endportal', g: 'TURNLEFT_ENDPORTAL_JSON' },
     { name: 'Island', g: 'TURNLEFT_ISLAND_JSON' },
     { name: 'Symmetrical', g: 'TURNLEFT_SYMMETRICAL_JSON' },
-    { name: 'Multiportal', g: 'TURNLEFT_MULTIPORTAL_JSON' },
-    { name: 'Giant', g: 'TURNLEFT_GIANT_JSON' }
+    { name: 'Multiportal', g: 'TURNLEFT_MULTIPORTAL_JSON' }
   ];
   var TL_HIDDEN_SET = { name: 'Hidden', g: 'TURNLEFT_HIDDEN_JSON' };
   /* 某关卡集是否全部关卡已通关（无需最短步数/任务） */
