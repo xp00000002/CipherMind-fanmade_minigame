@@ -1,28 +1,184 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<script>
+(function () {
+  var KEY = 'cmchessAssetRetry';
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (!t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK')) return;
+    var src = t.src || t.href;
+    if (!src) return;
+    if (src.indexOf('/_m/') !== -1) return;
+    try { if (new URL(src, location.href).origin !== location.origin) return; } catch (err) { return; }
+    try { if (sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY, '1'); } catch (err) { return; }
+    var u = new URL(location.href);
+    u.searchParams.set('_r', Date.now().toString(36));
+    location.replace(u.href);
+  }, true);
+  window.addEventListener('load', function () { try { sessionStorage.removeItem(KEY); } catch (e) {} });
+})();
+</script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chess</title>
-  <link rel="stylesheet" href="css/style.css?v=20261106i">
+  <title>在线小游戏大厅 · 国际象棋 / 斗地主 / 纸牌 / Turn Left - CipherMind中文维基</title>
+  <!-- cm-games-seo:start -->
+  <meta name="description" content="CipherMind中文维基在线小游戏大厅，免下载即开即玩国际象棋、斗地主、升级（拖拉机）、炸金花、空当接龙、蜘蛛纸牌、经典接龙与 Turn Left 益智解谜关卡。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://__GAME_CANONICAL_HOST__/games/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://cmwiki.cn/games/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ciphermind.wiki/games/">
+  <link rel="alternate" hreflang="x-default" href="https://ciphermind.wiki/games/">
+  <meta itemprop="name" content="在线小游戏大厅 · 国际象棋 / 斗地主 / 纸牌 / Turn Left - CipherMind中文维基">
+  <meta itemprop="description" content="CipherMind中文维基在线小游戏大厅，免下载即开即玩国际象棋、斗地主、升级（拖拉机）、炸金花、空当接龙、蜘蛛纸牌、经典接龙与 Turn Left 益智解谜关卡。">
+  <meta itemprop="image" content="https://cmwiki.guguwo.top/cmwiki-icon.png">
+  <meta property="og:title" content="在线小游戏大厅 · 国际象棋 / 斗地主 / 纸牌 / Turn Left - CipherMind中文维基">
+  <meta property="og:description" content="CipherMind中文维基在线小游戏大厅，免下载即开即玩国际象棋、斗地主、升级（拖拉机）、炸金花、空当接龙、蜘蛛纸牌、经典接龙与 Turn Left 益智解谜关卡。">
+  <meta property="og:url" content="https://__GAME_CANONICAL_HOST__/games/">
+  <meta property="og:image" content="https://cmwiki.guguwo.top/cmwiki-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CipherMind中文维基">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "在线小游戏大厅 · 国际象棋 / 斗地主 / 纸牌 / Turn Left - CipherMind中文维基", "description": "CipherMind中文维基在线小游戏大厅，免下载即开即玩国际象棋、斗地主、升级（拖拉机）、炸金花、空当接龙、蜘蛛纸牌、经典接龙与 Turn Left 益智解谜关卡。", "url": "https://__GAME_CANONICAL_HOST__/games/", "image": "https://cmwiki.guguwo.top/cmwiki-icon.png", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "CipherMind中文维基", "url": "https://__GAME_CANONICAL_HOST__/"}}</script>
+  <!-- cm-games-seo:end -->
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+  window.cmGameUmamiBeforeSend = function (t, p) {
+    try {
+      var w = window, n = navigator;
+      if (n.webdriver || w.__playwright || w.__pw_manual || w._phantom || w.callPhantom || w.__nightmare || w.domAutomation || w.domAutomationController || w.Cypress || w.Selenium) return false;
+      if (/HeadlessChrome|PhantomJS|Playwright|Puppeteer|SlimerJS|Electron|rizwiki/i.test(n.userAgent || '')) return false;
+      if (w.outerWidth === 0 && w.outerHeight === 0) return false;
+    } catch (e) {}
+    if (!window.__mwHumanVerified) return false;
+    return p;
+  };
+  (function () {
+    function isLikelyBot() {
+      try {
+        var w = window, n = navigator;
+        if (n.webdriver || w.__playwright || w.__pw_manual || w._phantom || w.callPhantom || w.__nightmare || w.domAutomation || w.domAutomationController || w.Cypress || w.Selenium) return true;
+        if (/HeadlessChrome|PhantomJS|Playwright|Puppeteer|SlimerJS|Electron|rizwiki/i.test(n.userAgent || '')) return true;
+        if (w.outerWidth === 0 && w.outerHeight === 0) return true;
+      } catch (e) {}
+      return false;
+    }
+    if (!window.__cmGameHumanInit && !isLikelyBot()) {
+      window.__cmGameHumanInit = true;
+      var verified = false, rafCount = 0, visibleMs = 0;
+      var visStart = document.visibilityState === 'visible' ? Date.now() : 0;
+      var timer = null, startX = null, startY = null;
+      function cleanup() {
+        if (timer) { clearTimeout(timer); timer = null; }
+        ['pointerdown','touchstart','wheel','keydown','scroll'].forEach(function (ev) {
+          document.removeEventListener(ev, onInteract, true);
+        });
+        document.removeEventListener('pointermove', onMove, true);
+        document.removeEventListener('visibilitychange', onVis, true);
+      }
+      function flushVerify(signal) {
+        if (verified) return;
+        verified = true;
+        cleanup();
+        window.__mwHumanVerified = true;
+        var tries = 0;
+        (function dispatchInitial() {
+          if (window.umami && typeof window.umami.track === 'function') {
+            window.umami.track();
+            try {
+              var k = '__mw_umami_id_v1';
+              if (!sessionStorage.getItem(k) && typeof window.umami.identify === 'function') {
+                sessionStorage.setItem(k, '1');
+                var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                window.umami.identify({
+                  userType: 'games',
+                  theme: dark,
+                  humanSignal: signal,
+                  siteMode: window.innerWidth <= 768 ? 'mobile' : 'desktop'
+                });
+              }
+            } catch (e) {}
+          } else if (++tries < 100) {
+            setTimeout(dispatchInitial, 100);
+          }
+        })();
+      }
+      function checkDwell() {
+        if (verified) return;
+        var total = visibleMs + (visStart && document.visibilityState === 'visible' ? Date.now() - visStart : 0);
+        if (total >= 1800 && rafCount >= 3) flushVerify('dwell');
+      }
+      function scheduleDwell() {
+        if (verified || document.visibilityState !== 'visible') return;
+        if (timer) clearTimeout(timer);
+        var rem = Math.max(0, 1800 - visibleMs);
+        timer = setTimeout(checkDwell, rem + 15);
+      }
+      function onInteract(e) {
+        if (e && e.isTrusted === true) flushVerify('interaction');
+      }
+      function onMove(e) {
+        if (!e || e.isTrusted !== true) return;
+        if (startX === null) { startX = e.clientX; startY = e.clientY; return; }
+        var dx = e.clientX - startX, dy = e.clientY - startY;
+        if ((dx * dx + dy * dy) >= 144) flushVerify('interaction');
+      }
+      function onVis() {
+        if (verified) return;
+        if (document.visibilityState === 'visible') { visStart = Date.now(); scheduleDwell(); }
+        else { if (visStart) { visibleMs += Date.now() - visStart; visStart = 0; } if (timer) { clearTimeout(timer); timer = null; } }
+      }
+      ['pointerdown','touchstart','wheel','keydown','scroll'].forEach(function (ev) {
+        document.addEventListener(ev, onInteract, { capture: true, passive: true });
+      });
+      document.addEventListener('pointermove', onMove, { capture: true, passive: true });
+      document.addEventListener('visibilitychange', onVis, true);
+      if (document.visibilityState === 'visible') scheduleDwell();
+      (function tickRaf() {
+        if (verified) return;
+        rafCount++;
+        if (rafCount < 3) requestAnimationFrame(tickRaf);
+        else checkDwell();
+      })();
+    }
+    var fired = false;
+    var gameName = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/i, '') || 'lobby';
+    document.addEventListener('click', function (e) {
+      if (!window.umami || typeof window.umami.track !== 'function') return;
+      var el = e.target && e.target.closest ? e.target.closest('a[href], button') : null;
+      if (!el) return;
+      if (gameName === 'index' || gameName === 'lobby') {
+        if (el.tagName === 'A' && /\.html(\?|#|$)/i.test(el.getAttribute('href') || '')) {
+          window.umami.track('game-enter', { target: el.getAttribute('href').split(/[?#]/)[0] });
+        }
+      } else if (!fired && el.tagName === 'BUTTON') {
+        fired = true;
+        window.umami.track('game-start', { game: gameName });
+      }
+    }, true);
+  })();
+  </script>
+  <script defer src="/_m/s.js" data-website-id="588f80d0-eb6e-4699-97eb-d3329a8186b6" data-host-url="/_m" data-domains="ciphermind.wiki,cmwiki.cn" data-tag="cm-games" data-auto-pageview="false" data-exclude-search="true" data-exclude-hash="true" data-before-send="cmGameUmamiBeforeSend" data-performance="true"></script>
 </head>
 <body>
   <div class="start-wrap">
+    <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">CipherMind中文维基在线小游戏大厅</h1>
     <div class="start-page">
       <button id="btn-profile" class="start-join-btn" type="button">个人设置</button>
       <div class="start-frame">
         <div class="start-title">Chess</div>
         <div class="start-body">
-          <img src="texture/chessintro.png" class="start-img" alt="Chess">
+          <img src="texture/chessintro.png" class="start-img" alt="Chess" fetchpriority="high" decoding="async">
         </div>
         <div class="start-foot">
           <button id="btn-start" class="btn">开始游戏</button>
         </div>
       </div>
       <div class="game-switch">
-        <button id="switch-prev" class="switch-arrow" type="button" aria-label="上一个游戏"><img src="texture/lastchoice.png" alt="<"></button>
+        <button id="switch-prev" class="switch-arrow" type="button" aria-label="上一个游戏"><img src="texture/lastchoice.png" alt="<" loading="lazy" decoding="async"></button>
         <span id="switch-label" class="switch-label">1/2</span>
-        <button id="switch-next" class="switch-arrow" type="button" aria-label="下一个游戏"><img src="texture/nextchoice.png" alt=">"></button>
+        <button id="switch-next" class="switch-arrow" type="button" aria-label="下一个游戏"><img src="texture/nextchoice.png" alt=">" loading="lazy" decoding="async"></button>
       </div>
     </div>
   </div>
@@ -36,7 +192,7 @@
           <button id="btn-join-room" class="room-btn" type="button">
             <span class="room-bar"></span>
             <span class="room-label">输入房间号开始游戏</span>
-            <img class="room-arrow" src="texture/rightarrow.png" alt="">
+            <img class="room-arrow" src="texture/rightarrow.png" alt="" loading="lazy" decoding="async">
           </button>
           <div id="open-rooms" class="open-rooms"></div>
         </div>
@@ -168,11 +324,11 @@
       <div class="confirm-frame">
         <div class="mode-content">
           <button type="button" class="mode-btn" id="tl-mode-workshop">
-            <img class="mode-icon" src="texture/workshop.png" alt="工坊">
+            <img class="mode-icon" src="texture/workshop.png" alt="工坊" loading="lazy" decoding="async">
             <span class="mode-text">工坊</span>
           </button>
           <button type="button" class="mode-btn" id="tl-mode-level">
-            <img class="mode-icon" src="texture/level.png" alt="闯关模式">
+            <img class="mode-icon" src="texture/level.png" alt="闯关模式" loading="lazy" decoding="async">
             <span class="mode-text">闯关模式</span>
           </button>
         </div>
@@ -202,7 +358,7 @@
           </div>
           <div class="profile-row toggle-row">
             <span class="setting-label">根据身份更改头像颜色</span>
-            <button type="button" class="toggle" id="avatar-auto-toggle"><img src="texture/toggleon.png" alt="on"></button>
+            <button type="button" class="toggle" id="avatar-auto-toggle"><img src="texture/toggleon.png" alt="on" loading="lazy" decoding="async"></button>
           </div>
           <div class="profile-row">
             <span class="profile-label"></span>
@@ -214,7 +370,7 @@
           </div>
           <div class="profile-row toggle-row hidden" id="avatar-smooth-row">
             <span class="setting-label">是否启用线性插值算法</span>
-            <button type="button" class="toggle" id="avatar-smooth-toggle"><img src="texture/toggleon.png" alt="on"></button>
+            <button type="button" class="toggle" id="avatar-smooth-toggle"><img src="texture/toggleon.png" alt="on" loading="lazy" decoding="async"></button>
           </div>
           <div class="profile-row">
             <span class="profile-label">背景</span>
@@ -233,15 +389,15 @@
           </div>
           <div class="profile-row toggle-row hidden" id="bg-smooth-row">
             <span class="setting-label">是否启用线性插值算法</span>
-            <button type="button" class="toggle" id="bg-smooth-toggle"><img src="texture/toggleon.png" alt="on"></button>
+            <button type="button" class="toggle" id="bg-smooth-toggle"><img src="texture/toggleon.png" alt="on" loading="lazy" decoding="async"></button>
           </div>
           <div class="profile-row toggle-row">
             <span class="setting-label">纯黑模式</span>
-            <button type="button" class="toggle" id="pureblack-toggle"><img src="texture/toggleoff.png" alt="off"></button>
+            <button type="button" class="toggle" id="pureblack-toggle"><img src="texture/toggleoff.png" alt="off" loading="lazy" decoding="async"></button>
           </div>
           <div class="profile-row disclaimer-row" id="disclaimer-row">
             <span class="setting-label">免责声明</span>
-            <img class="disclaimer-arrow" src="texture/rightarrow.png" alt="">
+            <img class="disclaimer-arrow" src="texture/rightarrow.png" alt="" loading="lazy" decoding="async">
           </div>
           <div class="settings-scrollbar" id="profile-scrollbar">
             <div class="settings-scrollbar-thumb" id="profile-scrollbar-thumb"></div>
@@ -288,17 +444,16 @@
     </div>
   </div>
 
-  <script src="turnleft-levels/TurnLeft.js?v=20261103"></script>
-  <script src="turnleft-levels/Oneshot.js?v=20261103"></script>
-  <script src="turnleft-levels/Endportal.js?v=20261103"></script>
-  <script src="turnleft-levels/Island.js?v=20261103"></script>
-  <script src="turnleft-levels/Symmetrical.js?v=20261103"></script>
-  <script src="turnleft-levels/Multiportal.js?v=20261103"></script>
-  <script src="turnleft-levels/Giant.js?v=20261103"></script>
-  <script src="turnleft-levels/Hidden.js?v=20261103"></script>
+  <script src="turnleft-levels/TurnLeft.js"></script>
+  <script src="turnleft-levels/Oneshot.js"></script>
+  <script src="turnleft-levels/Endportal.js"></script>
+  <script src="turnleft-levels/Island.js"></script>
+  <script src="turnleft-levels/Symmetrical.js"></script>
+  <script src="turnleft-levels/Multiportal.js"></script>
+  <script src="turnleft-levels/Hidden.js"></script>
   <script src="js/profile.js"></script>
   <script src="js/modal-stack.js"></script>
-  <script src="js/rooms.js?v=20261102"></script>
-  <script src="js/index.js?v=20261106e"></script>
+  <script src="js/rooms.js"></script>
+  <script src="js/index.js"></script>
 </body>
 </html>

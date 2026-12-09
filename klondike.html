@@ -1,11 +1,166 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<script>
+(function () {
+  var KEY = 'cmchessAssetRetry';
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (!t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK')) return;
+    var src = t.src || t.href;
+    if (!src) return;
+    if (src.indexOf('/_m/') !== -1) return;
+    try { if (new URL(src, location.href).origin !== location.origin) return; } catch (err) { return; }
+    try { if (sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY, '1'); } catch (err) { return; }
+    var u = new URL(location.href);
+    u.searchParams.set('_r', Date.now().toString(36));
+    location.replace(u.href);
+  }, true);
+  window.addEventListener('load', function () { try { sessionStorage.removeItem(KEY); } catch (e) {} });
+})();
+</script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Klondike Solitaire · 纸牌</title>
-  <link rel="stylesheet" href="css/style.css?v=20261109b">
-  <link rel="stylesheet" href="css/settings-shortcuts.css?v=20261110d">
+  <title>经典纸牌接龙（Klondike Solitaire）在线玩 - CipherMind中文维基小游戏</title>
+  <!-- cm-games-seo:start -->
+  <meta name="description" content="原汁原味的单人纸牌接龙（Klondike Solitaire）网页版，支持翻一或翻三摸牌、红黑交替排序与自动收牌，随时开启经典脑力热身。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://__GAME_CANONICAL_HOST__/games/klondike.html">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://cmwiki.cn/games/klondike.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ciphermind.wiki/games/klondike.html">
+  <link rel="alternate" hreflang="x-default" href="https://ciphermind.wiki/games/klondike.html">
+  <meta itemprop="name" content="经典纸牌接龙（Klondike Solitaire）在线玩 - CipherMind中文维基小游戏">
+  <meta itemprop="description" content="原汁原味的单人纸牌接龙（Klondike Solitaire）网页版，支持翻一或翻三摸牌、红黑交替排序与自动收牌，随时开启经典脑力热身。">
+  <meta itemprop="image" content="https://cmwiki.guguwo.top/cmwiki-icon.png">
+  <meta property="og:title" content="经典纸牌接龙（Klondike Solitaire）在线玩 - CipherMind中文维基小游戏">
+  <meta property="og:description" content="原汁原味的单人纸牌接龙（Klondike Solitaire）网页版，支持翻一或翻三摸牌、红黑交替排序与自动收牌，随时开启经典脑力热身。">
+  <meta property="og:url" content="https://__GAME_CANONICAL_HOST__/games/klondike.html">
+  <meta property="og:image" content="https://cmwiki.guguwo.top/cmwiki-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CipherMind中文维基">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "经典纸牌接龙（Klondike Solitaire）在线玩 - CipherMind中文维基小游戏", "description": "原汁原味的单人纸牌接龙（Klondike Solitaire）网页版，支持翻一或翻三摸牌、红黑交替排序与自动收牌，随时开启经典脑力热身。", "url": "https://__GAME_CANONICAL_HOST__/games/klondike.html", "image": "https://cmwiki.guguwo.top/cmwiki-icon.png", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "CipherMind中文维基", "url": "https://__GAME_CANONICAL_HOST__/"}, "applicationCategory": "Game", "operatingSystem": "Web", "genre": "益智纸牌", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}}</script>
+  <!-- cm-games-seo:end -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/settings-shortcuts.css">
+  <script>
+  window.cmGameUmamiBeforeSend = function (t, p) {
+    try {
+      var w = window, n = navigator;
+      if (n.webdriver || w.__playwright || w.__pw_manual || w._phantom || w.callPhantom || w.__nightmare || w.domAutomation || w.domAutomationController || w.Cypress || w.Selenium) return false;
+      if (/HeadlessChrome|PhantomJS|Playwright|Puppeteer|SlimerJS|Electron|rizwiki/i.test(n.userAgent || '')) return false;
+      if (w.outerWidth === 0 && w.outerHeight === 0) return false;
+    } catch (e) {}
+    if (!window.__mwHumanVerified) return false;
+    return p;
+  };
+  (function () {
+    function isLikelyBot() {
+      try {
+        var w = window, n = navigator;
+        if (n.webdriver || w.__playwright || w.__pw_manual || w._phantom || w.callPhantom || w.__nightmare || w.domAutomation || w.domAutomationController || w.Cypress || w.Selenium) return true;
+        if (/HeadlessChrome|PhantomJS|Playwright|Puppeteer|SlimerJS|Electron|rizwiki/i.test(n.userAgent || '')) return true;
+        if (w.outerWidth === 0 && w.outerHeight === 0) return true;
+      } catch (e) {}
+      return false;
+    }
+    if (!window.__cmGameHumanInit && !isLikelyBot()) {
+      window.__cmGameHumanInit = true;
+      var verified = false, rafCount = 0, visibleMs = 0;
+      var visStart = document.visibilityState === 'visible' ? Date.now() : 0;
+      var timer = null, startX = null, startY = null;
+      function cleanup() {
+        if (timer) { clearTimeout(timer); timer = null; }
+        ['pointerdown','touchstart','wheel','keydown','scroll'].forEach(function (ev) {
+          document.removeEventListener(ev, onInteract, true);
+        });
+        document.removeEventListener('pointermove', onMove, true);
+        document.removeEventListener('visibilitychange', onVis, true);
+      }
+      function flushVerify(signal) {
+        if (verified) return;
+        verified = true;
+        cleanup();
+        window.__mwHumanVerified = true;
+        var tries = 0;
+        (function dispatchInitial() {
+          if (window.umami && typeof window.umami.track === 'function') {
+            window.umami.track();
+            try {
+              var k = '__mw_umami_id_v1';
+              if (!sessionStorage.getItem(k) && typeof window.umami.identify === 'function') {
+                sessionStorage.setItem(k, '1');
+                var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                window.umami.identify({
+                  userType: 'games',
+                  theme: dark,
+                  humanSignal: signal,
+                  siteMode: window.innerWidth <= 768 ? 'mobile' : 'desktop'
+                });
+              }
+            } catch (e) {}
+          } else if (++tries < 100) {
+            setTimeout(dispatchInitial, 100);
+          }
+        })();
+      }
+      function checkDwell() {
+        if (verified) return;
+        var total = visibleMs + (visStart && document.visibilityState === 'visible' ? Date.now() - visStart : 0);
+        if (total >= 1800 && rafCount >= 3) flushVerify('dwell');
+      }
+      function scheduleDwell() {
+        if (verified || document.visibilityState !== 'visible') return;
+        if (timer) clearTimeout(timer);
+        var rem = Math.max(0, 1800 - visibleMs);
+        timer = setTimeout(checkDwell, rem + 15);
+      }
+      function onInteract(e) {
+        if (e && e.isTrusted === true) flushVerify('interaction');
+      }
+      function onMove(e) {
+        if (!e || e.isTrusted !== true) return;
+        if (startX === null) { startX = e.clientX; startY = e.clientY; return; }
+        var dx = e.clientX - startX, dy = e.clientY - startY;
+        if ((dx * dx + dy * dy) >= 144) flushVerify('interaction');
+      }
+      function onVis() {
+        if (verified) return;
+        if (document.visibilityState === 'visible') { visStart = Date.now(); scheduleDwell(); }
+        else { if (visStart) { visibleMs += Date.now() - visStart; visStart = 0; } if (timer) { clearTimeout(timer); timer = null; } }
+      }
+      ['pointerdown','touchstart','wheel','keydown','scroll'].forEach(function (ev) {
+        document.addEventListener(ev, onInteract, { capture: true, passive: true });
+      });
+      document.addEventListener('pointermove', onMove, { capture: true, passive: true });
+      document.addEventListener('visibilitychange', onVis, true);
+      if (document.visibilityState === 'visible') scheduleDwell();
+      (function tickRaf() {
+        if (verified) return;
+        rafCount++;
+        if (rafCount < 3) requestAnimationFrame(tickRaf);
+        else checkDwell();
+      })();
+    }
+    var fired = false;
+    var gameName = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/i, '') || 'lobby';
+    document.addEventListener('click', function (e) {
+      if (!window.umami || typeof window.umami.track !== 'function') return;
+      var el = e.target && e.target.closest ? e.target.closest('a[href], button') : null;
+      if (!el) return;
+      if (gameName === 'index' || gameName === 'lobby') {
+        if (el.tagName === 'A' && /\.html(\?|#|$)/i.test(el.getAttribute('href') || '')) {
+          window.umami.track('game-enter', { target: el.getAttribute('href').split(/[?#]/)[0] });
+        }
+      } else if (!fired && el.tagName === 'BUTTON') {
+        fired = true;
+        window.umami.track('game-start', { game: gameName });
+      }
+    }, true);
+  })();
+  </script>
+  <script defer src="/_m/s.js" data-website-id="588f80d0-eb6e-4699-97eb-d3329a8186b6" data-host-url="/_m" data-domains="ciphermind.wiki,cmwiki.cn" data-tag="cm-games" data-auto-pageview="false" data-exclude-search="true" data-exclude-hash="true" data-before-send="cmGameUmamiBeforeSend" data-performance="true"></script>
 </head>
 <body>
   <div class="fc-wrap">
@@ -14,7 +169,7 @@
         <div class="fc-top kd-top">
           <div class="kd-stock-wrap">
             <div class="kd-stock" id="kd-stock">
-              <img id="kd-stock-icon" class="kd-stock-icon" src="texture/blackcastling.png" alt="" draggable="false">
+              <img id="kd-stock-icon" class="kd-stock-icon" src="texture/blackcastling.png" alt="" draggable="false" loading="lazy" decoding="async">
             </div>
             <div class="kd-waste" id="kd-waste"></div>
           </div>
@@ -45,19 +200,19 @@
             <hr class="setting-divider">
             <div class="setting-row toggle-row">
               <span class="setting-label">空列仅允许放置K或最下方为K的牌组</span>
-              <button type="button" class="toggle" id="opt-empty-col-k"><img src="texture/toggleon.png" alt="on"></button>
+              <button type="button" class="toggle" id="opt-empty-col-k"><img src="texture/toggleon.png" alt="on" loading="lazy" decoding="async"></button>
             </div>
             <div class="setting-row toggle-row">
               <span class="setting-label">允许观战</span>
-              <button type="button" class="toggle" id="opt-allow-spec"><img src="texture/toggleoff.png" alt="off"></button>
+              <button type="button" class="toggle" id="opt-allow-spec"><img src="texture/toggleoff.png" alt="off" loading="lazy" decoding="async"></button>
             </div>
             <div class="setting-row toggle-row">
               <span class="setting-label">设为开放</span>
-              <button type="button" class="toggle" id="opt-open"><img src="texture/toggleoff.png" alt="off"></button>
+              <button type="button" class="toggle" id="opt-open"><img src="texture/toggleoff.png" alt="off" loading="lazy" decoding="async"></button>
             </div>
             <div class="setting-row toggle-row">
               <span class="setting-label">计时</span>
-              <button type="button" class="toggle" id="opt-timer"><img src="texture/toggleoff.png" alt="off"></button>
+              <button type="button" class="toggle" id="opt-timer"><img src="texture/toggleoff.png" alt="off" loading="lazy" decoding="async"></button>
             </div>
             <div class="setting-row">
               <span class="setting-label">当前有 <span id="fc-spec-count">0</span> 人观战</span>
@@ -71,27 +226,27 @@
             </div>
             <div class="setting-row toggle-row">
               <span class="setting-label">显示最短步数</span>
-              <button type="button" class="toggle" id="opt-show-min-moves"><img src="texture/toggleon.png" alt="on"></button>
+              <button type="button" class="toggle" id="opt-show-min-moves"><img src="texture/toggleon.png" alt="on" loading="lazy" decoding="async"></button>
             </div>
             <div class="setting-row toggle-row">
               <span class="setting-label">双击自动置入置牌位</span>
-              <button type="button" class="toggle" id="opt-dbl-cascade"><img src="texture/toggleoff.png" alt="off"></button>
+              <button type="button" class="toggle" id="opt-dbl-cascade"><img src="texture/toggleoff.png" alt="off" loading="lazy" decoding="async"></button>
             </div>
             <div class="setting-row toggle-row">
               <span class="setting-label">牌面透明</span>
-              <button type="button" class="toggle" id="opt-transparent"><img src="texture/toggleoff.png" alt="off"></button>
+              <button type="button" class="toggle" id="opt-transparent"><img src="texture/toggleoff.png" alt="off" loading="lazy" decoding="async"></button>
             </div>
             <div class="setting-row toggle-row">
               <span class="setting-label">边框提示花色</span>
-              <button type="button" class="toggle" id="opt-suit-border"><img src="texture/toggleoff.png" alt="off"></button>
+              <button type="button" class="toggle" id="opt-suit-border"><img src="texture/toggleoff.png" alt="off" loading="lazy" decoding="async"></button>
             </div>
             <div class="setting-row toggle-row">
               <span class="setting-label">双色模式</span>
-              <button type="button" class="toggle" id="opt-two-color"><img src="texture/toggleoff.png" alt="off"></button>
+              <button type="button" class="toggle" id="opt-two-color"><img src="texture/toggleoff.png" alt="off" loading="lazy" decoding="async"></button>
             </div>
             <div class="setting-row toggle-row">
               <span class="setting-label">动态调整重叠牌</span>
-              <button type="button" class="toggle" id="opt-overlap"><img src="texture/toggleoff.png" alt="off"></button>
+              <button type="button" class="toggle" id="opt-overlap"><img src="texture/toggleoff.png" alt="off" loading="lazy" decoding="async"></button>
             </div>
           </div>
           <div class="settings-scrollbar" id="fc-settings-scrollbar">
@@ -173,10 +328,10 @@
     </div>
   </div>
 
-  <script src="js/vendor/peerjs.min.js?v=20261102"></script>
-  <script src="js/peer-config.js?v=20261102"></script>
-  <script src="js/rooms.js?v=20261102"></script>
-  <script src="js/net.js?v=20261106e"></script>
+  <script src="js/wss-peer.js"></script>
+  <script src="js/peer-config.js"></script>
+  <script src="js/rooms.js"></script>
+  <script src="js/net.js"></script>
   <script src="js/profile.js"></script>
   <script src="js/modal-stack.js"></script>
   <script src="banks/bank_001.js"></script>
@@ -189,9 +344,9 @@
   <script src="banks/bank_008.js"></script>
   <script src="banks/bank_009.js"></script>
   <script src="banks/bank_010.js"></script>
-  <script src="js/settings-shortcuts.js?v=20261110e"></script>
-  <script src="js/card-overlap-hover.js?v=20261109b"></script>
-  <script src="js/klondike.js?v=20261110b"></script>
+  <script src="js/settings-shortcuts.js"></script>
+  <script src="js/card-overlap-hover.js"></script>
+  <script src="js/klondike.js"></script>
   <!-- 消息提示层 -->
   <div id="chat-layer" class="chat-layer"></div>
 
